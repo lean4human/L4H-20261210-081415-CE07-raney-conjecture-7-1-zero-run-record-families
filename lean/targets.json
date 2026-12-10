@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-081415-CE07-raney-conjecture-7-1-zero-run-record-families",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $k$ and $r$, define the Raney number at index $n\\ge 0$ by\n$$\nR_{k,r}(n)=\\frac{r}{kn+r}\\binom{kn+r}{n}.\n$$\nFix a prime $p$ with $p\\nmid kr$. A zero run is a finite interval of consecutive indices on which $R_{k,r}(n)\\equiv 0\\pmod p$ and which is maximal in the full sequence. Order the runs from left to right. A run of length $L$ is a record if every earlier run has length at most $L$, so ties count.\n\nShow that for each such $k,r,p$ there is a finite set of triples $(a,b,c)$, with $a,b\\in\\mathbb{Z}$ and $c\\in\\mathbb{Z}_{>0}$, such that every record length belongs to one of the families\n$$\nL=\\frac{ap^m+b}{c},\\qquad m=0,1,2,\\dots.\n$$",
+          "title": "Eu–Huang–Kao Conjecture 7.1 on zero-run records of Raney numbers",
+          "value": "The conjecture asks whether finitely many triples capture all record zero-run lengths for each $k,r,p$, extending the prime-power formulas obtained for $(k,r)=(3,2)$ and $p\\ge 5$."
+        },
+        "zh": {
+          "statement": "设 $k,r$ 为正整数。下标 $n\\ge 0$ 处的 Raney 数定义为\n$$\nR_{k,r}(n)=\\frac{r}{kn+r}\\binom{kn+r}{n}.\n$$\n固定一个满足 $p\\nmid kr$ 的素数 $p$。零段是满足 $R_{k,r}(n)\\equiv 0\\pmod p$ 的有限连续下标区间，且在完整数列中极大。将各零段从左到右排列。若此前每个零段的长度都至多为 $L$，则长度为 $L$ 的该零段创下纪录，允许并列。\n\n证明对每组满足条件的 $k,r,p$，存在一个有限的三元组集合，其中每个 $(a,b,c)$ 满足 $a,b\\in\\mathbb{Z}$、$c\\in\\mathbb{Z}_{>0}$，使每个纪录长度都属于下列形式的某个数族\n$$\nL=\\frac{ap^m+b}{c},\\qquad m=0,1,2,\\dots.\n$$",
+          "title": "Eu、Huang 与 Kao 关于 Raney 数零段长度纪录的猜想 7.1",
+          "value": "论文已给出 $(k,r)=(3,2)$、$p\\ge 5$ 时的素数幂公式。这个猜想进一步问，对每组 $k,r,p$，能否用有限多个三元组描述全部零段纪录长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sen-Peng Eu",
+          "Zai-Ting Huang",
+          "Louis Kao"
+        ],
+        "locator": "§7, Conjecture 7.1, p. 13 (PDF p. 13). The Raney quotient is defined in §1.1, p. 1. The zero-run and tie-inclusive record conventions are in §1.2, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Eu, Huang, and Kao posed Conjecture 7.1 in arXiv:2609.25742v1. TrureTuring formalized a stronger theorem in TrureTuring.Raney.raney_zero_run_coefficient_families at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. Its finite coefficient set covers every finite maximal zero run, including each record run.",
+        "revision": "15e764a1005c1647a42db8409b1558bc3374109f",
+        "sha256": "8038db3d20b85505aa266bb5ef994598bb6e84c6b7ef9216792a9fe9fd3acfd4"
+      },
+      "state": "preparing",
+      "target_digest": "5e591816015d54a3edf01aabe24c5ae7ea60e5b6e797e61151a8cd7756c68070"
+    }
+  }
 }
