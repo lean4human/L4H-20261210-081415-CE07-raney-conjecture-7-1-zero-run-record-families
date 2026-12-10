@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $k$ and $r$, define the Raney number at index $n\\ge 0$ by\n$$\nR_{k,r}(n)=\\frac{r}{kn+r}\\binom{kn+r}{n}.\n$$",
+      "id": "raney-number",
+      "lean_fragment": "def raneyZeroRunNumber (k r n : Nat) : Nat :=\n  r * Nat.choose (k * n + r) n / (k * n + r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $k$ and $r$, define the Raney number at index $n\\ge 0$ by\n$$\nR_{k,r}(n)=\\frac{r}{kn+r}\\binom{kn+r}{n}.\n$$\nFix a prime $p$ with $p\\nmid kr$.",
+      "id": "admissible-parameters",
+      "lean_fragment": "  ∀ k r p : Nat, 0 < k → 0 < r → p.Prime → (¬ p ∣ k * r) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A zero run is a finite interval of consecutive indices on which $R_{k,r}(n)\\equiv 0\\pmod p$ and which is maximal in the full sequence.",
+      "id": "maximal-zero-interval",
+      "lean_fragment": "def raneyIsZeroRun (k r p first last : Nat) : Prop :=\n  first ≤ last ∧\n    (∀ n : Nat, first ≤ n → n ≤ last → (raneyZeroRunNumber k r n : ZMod p) = 0) ∧\n    (first = 0 ∨ (raneyZeroRunNumber k r (first - 1) : ZMod p) ≠ 0) ∧\n    (raneyZeroRunNumber k r (last + 1) : ZMod p) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite interval $[i,j]$ has length $j+1-i$. Its maximality requires a nonzero residue at $j+1$ and, if $i>0$, at $i-1$.",
+      "id": "interval-length-and-neighbors",
+      "lean_fragment": "    (first = 0 ∨ (raneyZeroRunNumber k r (first - 1) : ZMod p) ≠ 0) ∧\n    (raneyZeroRunNumber k r (last + 1) : ZMod p) ≠ 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ k r p : Nat, 0 < k → 0 < r → p.Prime → (¬ p ∣ k * r) →\n    ∃ coefficients : Finset (Int × Int × Nat),\n      (∀ abc ∈ coefficients, 0 < abc.2.2) ∧\n      ∀ first last : Nat,\n        raneyIsZeroRun k r p first last →\n        (∀ earlierFirst earlierLast : Nat,\n          earlierFirst < first →\n          raneyIsZeroRun k r p earlierFirst earlierLast →\n          earlierLast + 1 - earlierFirst ≤ last + 1 - first) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Order the runs from left to right. A run of length $L$ is a record if every earlier run has length at most $L$, so ties count.",
+      "id": "tie-inclusive-record",
+      "lean_fragment": "        (∀ earlierFirst earlierLast : Nat,\n          earlierFirst < first →\n          raneyIsZeroRun k r p earlierFirst earlierLast →\n          earlierLast + 1 - earlierFirst ≤ last + 1 - first) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for each such $k,r,p$ there is a finite set of triples $(a,b,c)$, with $a,b\\in\\mathbb{Z}$ and $c\\in\\mathbb{Z}_{>0}$",
+      "id": "uniform-finite-coefficients",
+      "lean_fragment": "    ∃ coefficients : Finset (Int × Int × Nat),\n      (∀ abc ∈ coefficients, 0 < abc.2.2) ∧\n      ∀ first last : Nat,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for each such $k,r,p$ there is a finite set of triples $(a,b,c)$, with $a,b\\in\\mathbb{Z}$ and $c\\in\\mathbb{Z}_{>0}$, such that every record length belongs to one of the families\n$$\nL=\\frac{ap^m+b}{c},\\qquad m=0,1,2,\\dots.\n$$",
+      "id": "record-length-family",
+      "lean_fragment": "        ∃ abc ∈ coefficients, ∃ m : Nat,\n          (abc.2.2 : Int) * ((last + 1 - first : Nat) : Int) =\n            abc.1 * (p : Int) ^ m + abc.2.1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-15e764a1005c1647a42db8409b1558bc3374109f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the integral quotient, full-sequence maximal zero intervals, records with ties, and a uniform finite affine prime-power cover for the record lengths at each admissible parameter triple.",
+      "credit": "Sen-Peng Eu, Zai-Ting Huang, and Louis Kao posed Conjecture 7.1 in arXiv:2609.25742v1. The fixed TrureTuring theorem raney_zero_run_coefficient_families supplies the stronger coverage of all finite maximal zero runs.",
+      "motivation": "The paper finds explicit prime-power formulas for record zero-run lengths of the (3, 2) Raney numbers for primes at least five. Conjecture 7.1 asks for a finite family description throughout the admissible Raney family.",
+      "statement": "For positive integers $k$ and $r$, define the Raney number at index $n\\ge 0$ by\n$$\nR_{k,r}(n)=\\frac{r}{kn+r}\\binom{kn+r}{n}.\n$$\nFix a prime $p$ with $p\\nmid kr$. A zero run is a finite interval of consecutive indices on which $R_{k,r}(n)\\equiv 0\\pmod p$ and which is maximal in the full sequence. Order the runs from left to right. A run of length $L$ is a record if every earlier run has length at most $L$, so ties count.\n\nShow that for each such $k,r,p$ there is a finite set of triples $(a,b,c)$, with $a,b\\in\\mathbb{Z}$ and $c\\in\\mathbb{Z}_{>0}$, such that every record length belongs to one of the families\n$$\nL=\\frac{ap^m+b}{c},\\qquad m=0,1,2,\\dots.\n$$",
+      "title": "Eu–Huang–Kao Conjecture 7.1 on zero-run records of Raney numbers"
+    },
+    "zh": {
+      "contribution": "Lean 目标以自然数定义整数商和完整数列中的极大零段，保留并列纪录。对每组参数先选取一个有限三元组集合，再要求每个纪录长度属于其中某个素数幂公式族。",
+      "credit": "Sen-Peng Eu、Zai-Ting Huang 与 Louis Kao 在 arXiv:2609.25742v1 提出猜想 7.1。固定的 TrureTuring 声明 raney_zero_run_coefficient_families 给出了覆盖全部有限极大零段的更强结论。",
+      "motivation": "原文给出了 (3, 2) Raney 数在不小于 5 的素数下的零段纪录长度显式公式。猜想 7.1 把问题推广到满足参数条件的一般 Raney 数列。",
+      "statement": "设 $k,r$ 为正整数。下标 $n\\ge 0$ 处的 Raney 数定义为\n$$\nR_{k,r}(n)=\\frac{r}{kn+r}\\binom{kn+r}{n}.\n$$\n固定一个满足 $p\\nmid kr$ 的素数 $p$。零段是满足 $R_{k,r}(n)\\equiv 0\\pmod p$ 的有限连续下标区间，且在完整数列中极大。将各零段从左到右排列。若此前每个零段的长度都至多为 $L$，则长度为 $L$ 的该零段创下纪录，允许并列。\n\n证明对每组满足条件的 $k,r,p$，存在一个有限的三元组集合，其中每个 $(a,b,c)$ 满足 $a,b\\in\\mathbb{Z}$、$c\\in\\mathbb{Z}_{>0}$，使每个纪录长度都属于下列形式的某个数族\n$$\nL=\\frac{ap^m+b}{c},\\qquad m=0,1,2,\\dots.\n$$",
+      "title": "Eu、Huang 与 Kao 关于 Raney 数零段长度纪录的猜想 7.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081415-CE07-raney-conjecture-7-1-zero-run-record-families",
+  "review_scope": {
+    "boundary_cases": "The sequence starts at index zero, singletons are valid intervals, and equal earlier lengths are permitted. The distinct finite-prefix truncation convention in section 1.2 is confined to its enumerator.",
+    "correspondence": {
+      "conclusion": "For each k, r and p satisfying the premises, a single finite coefficient set covers the length of every record by an affine expression in a power of p divided by c.",
+      "correspondence": "The quotient and neighbor predicates agree with the frozen manuscript. Ordering by first index and comparing lengths with ≤ encode weak records. Cross-multiplication with c > 0 gives the same membership condition.",
+      "definitions": "The integral Raney quotient is reduced in ZMod p. A run is a nonempty inclusive interval of zero residues with disqualifying neighbors outside the interval. The record condition compares with all earlier runs and counts ties.",
+      "hypotheses": "k and r are positive naturals. p is prime and does not divide k * r. Index variables and exponents are naturals, and denominators are strictly positive.",
+      "reviewer": "site-review-V_OgjkNYIsDSp0MPZte6V9kK4n2UZBAIO-IQT59buJA",
+      "scope": "The review covers the record-length containment in general Raney Conjecture 7.1. Problem 7.2 and the proposed study of full general zero-run spectra have separate source coordinates.",
+      "source_statement": "Eu, Huang, and Kao, arXiv:2609.25742v1, section 7, Conjecture 7.1, printed and PDF page 13, with the quotient and record conventions from sections 1.1 and 1.2."
+    },
+    "dependencies": "The frozen Lean proposition imports Mathlib. The source interpretation uses sections 1.1, 1.2 and 7. The separate proof adapter cites the pinned TrureTuring theorem.",
+    "domains": "The types are Nat for parameters, interval endpoints, lengths and exponents, ZMod p for residues, and Int for signed coefficients and the cross-multiplied equality.",
+    "nonvacuity": "The parameter triple (3, 2, 5) is admissible and has a first maximal zero run at [3,3], using the printed initial Raney values. The fixed upstream support assertion excludes a terminal infinite zero run for admissible parameters.",
+    "preparer": "site-publication-15e764a1005c1647a42db8409b1558bc3374109f",
+    "reviewer": "site-review-V_OgjkNYIsDSp0MPZte6V9kK4n2UZBAIO-IQT59buJA",
+    "source_sha256": "8038db3d20b85505aa266bb5ef994598bb6e84c6b7ef9216792a9fe9fd3acfd4",
+    "target_digest": "5e591816015d54a3edf01aabe24c5ae7ea60e5b6e797e61151a8cd7756c68070"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sen-Peng Eu",
+      "Zai-Ting Huang",
+      "Louis Kao"
+    ],
+    "locator": "§7, Conjecture 7.1, p. 13 (PDF p. 13). The Raney quotient is defined in §1.1, p. 1. The zero-run and tie-inclusive record conventions are in §1.2, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Eu, Huang, and Kao posed Conjecture 7.1 in arXiv:2609.25742v1. TrureTuring formalized a stronger theorem in TrureTuring.Raney.raney_zero_run_coefficient_families at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. Its finite coefficient set covers every finite maximal zero run, including each record run.",
+    "revision": "15e764a1005c1647a42db8409b1558bc3374109f",
+    "sha256": "8038db3d20b85505aa266bb5ef994598bb6e84c6b7ef9216792a9fe9fd3acfd4"
+  },
+  "source_digest": "8038db3d20b85505aa266bb5ef994598bb6e84c6b7ef9216792a9fe9fd3acfd4",
+  "sources": {
+    "README.md": {
+      "sha256": "8038db3d20b85505aa266bb5ef994598bb6e84c6b7ef9216792a9fe9fd3acfd4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef raneyZeroRunNumber (k r n : Nat) : Nat :=\n  r * Nat.choose (k * n + r) n / (k * n + r)\n\ndef raneyIsZeroRun (k r p first last : Nat) : Prop :=\n  first ≤ last ∧\n    (∀ n : Nat, first ≤ n → n ≤ last → (raneyZeroRunNumber k r n : ZMod p) = 0) ∧\n    (first = 0 ∨ (raneyZeroRunNumber k r (first - 1) : ZMod p) ≠ 0) ∧\n    (raneyZeroRunNumber k r (last + 1) : ZMod p) ≠ 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ k r p : Nat, 0 < k → 0 < r → p.Prime → (¬ p ∣ k * r) →\n    ∃ coefficients : Finset (Int × Int × Nat),\n      (∀ abc ∈ coefficients, 0 < abc.2.2) ∧\n      ∀ first last : Nat,\n        raneyIsZeroRun k r p first last →\n        (∀ earlierFirst earlierLast : Nat,\n          earlierFirst < first →\n          raneyIsZeroRun k r p earlierFirst earlierLast →\n          earlierLast + 1 - earlierFirst ≤ last + 1 - first) →\n        ∃ abc ∈ coefficients, ∃ m : Nat,\n          (abc.2.2 : Int) * ((last + 1 - first : Nat) : Int) =\n            abc.1 * (p : Int) ^ m + abc.2.1\n",
+    "state": "preparing",
+    "target_digest": "5e591816015d54a3edf01aabe24c5ae7ea60e5b6e797e61151a8cd7756c68070"
+  },
+  "target_id": "proposition"
+}
