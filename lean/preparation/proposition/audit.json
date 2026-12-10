@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the denominator is r, the binomial coefficient is one, and the resulting Raney number is one.",
+      "clause": "raney-number",
+      "conclusion": "The helper supplies the exact Raney sequence to the residue test at every interior index and at each existing neighbor of an interval.",
+      "definitions": "The expression multiplies r by Nat.choose (k * n + r) n and divides by k * n + r in Nat. The exact integral quotient is taken before any cast to ZMod p.",
+      "dependencies": "See arXiv:2609.25742v1, section 1.1, page 1. The fixed upstream declaration uses the same literal quotient and its sourceBridge establishes exact integrality before reduction.",
+      "hypotheses": "The outer assumptions give k and r positive, so k * n + r is positive for every n. Casting the resulting integer to ZMod p requires no invertible denominator in ZMod p.",
+      "nonvacuity": "For k = 3 and r = 2 the quotient yields the sequence starting 1, 2, 7, 30, 143 printed on page 2. These terms give concrete nonzero and zero residues modulo 5.",
+      "quantifiers": "The quotient is defined at each natural index n for each admissible pair of positive natural parameters k and r.",
+      "scope_and_credit": "Eu, Huang, and Kao use this general Raney quotient in section 1.1 and specialize it to R_{3,2} for the paper results leading to Conjecture 7.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity tests permit k = 1 and r = 1. Primality permits 2 or 3 whenever the product test holds. The target uses no general lower bound of five on p.",
+      "clause": "admissible-parameters",
+      "conclusion": "After the four premises the target requires the existence of the finite coefficient set and its coverage for all maximal record runs for those parameters.",
+      "definitions": "Nat.Prime expresses ordinary natural-number primality. The product in the nondivisibility condition is the natural product k * r.",
+      "dependencies": "The positive Raney parameters are the convention of section 1.1. The prime and product condition are stated in the first sentence of Conjecture 7.1 on page 13.",
+      "hypotheses": "The four Lean premises give strict positivity of k and r, primality of p, and p not dividing k * r, as stated in the frozen manuscript and Conjecture 7.1.",
+      "nonvacuity": "For example (k, r, p) = (3, 2, 5) meets all four assumptions. Also (k, r, p) = (2, 1, 3) gives an admissible Catalan specialization.",
+      "quantifiers": "The target is universal in the three natural parameters k, r, and p. The coefficient set is selected separately for each admissible triple.",
+      "scope_and_credit": "The universal Raney scope belongs to Eu, Huang, and Kao, Conjecture 7.1. Theorem 5.5 of the same paper treats the (3, 2), prime at least five specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "first = last allows a run of length one, and at first = 0 the left-neighbor test is discharged by the first disjunct. The right-neighbor test always applies.",
+      "clause": "maximal-zero-interval",
+      "conclusion": "With the inclusive endpoints ordered and both existing neighbors nonzero, the interval is a maximal consecutive zero run in the full natural-index sequence.",
+      "definitions": "The four conjuncts encode a nonempty interval, zero residues in ZMod p throughout it, its left guard, and a nonzero residue immediately after last.",
+      "dependencies": "Use the full-sequence definition in section 1.2, page 2. The later finite-word enumerator in that section has a separate truncation convention for its right endpoint.",
+      "hypotheses": "The run is tested with the same Raney parameters and prime as the target. The preceding-index residue test is guarded by first being positive.",
+      "nonvacuity": "The value at index zero is one, and the fixed upstream theorem supplies nonzero support beyond every cutoff for admissible parameters. Every maximal zero run then has a finite right endpoint.",
+      "quantifiers": "Every pair of natural endpoints can be tested, with a universal congruence required for every natural index from first through last inclusive.",
+      "scope_and_credit": "Section 1.2 defines the zero-run convention for R_{3,2}. Conjecture 7.1 uses it for the general Raney sequence with admissible parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = j the natural subtraction gives one. When i > 0, i - 1 is a valid immediate predecessor. At i = 0 the disjunction implements the natural starting boundary.",
+      "clause": "interval-length-and-neighbors",
+      "conclusion": "These index operations give the manuscript length and maximality check. The same natural length is cast to Int for the coefficient equation.",
+      "definitions": "Here first is i and last is j. The target uses last + 1 - first for the inclusive length in both record comparisons and the coefficient equation.",
+      "dependencies": "The full-sequence maximality in section 1.2 is equivalent to testing the existing immediate neighbors of a nonempty interval. The manuscript spells out the index arithmetic.",
+      "hypotheses": "The first conjunct of raneyIsZeroRun supplies i ≤ j. The disjunction permits first = 0 and otherwise requires nonzero at the genuine predecessor first - 1.",
+      "nonvacuity": "For R_{3,2} modulo 5 the consecutive values at indices 2, 3, and 4 are 7, 30, and 143, so the interval [3,3] exhibits a positive run length of one.",
+      "quantifiers": "For each nonempty zero interval the two endpoint tests are applied at the specified neighbors, with a predecessor required exactly when the left endpoint is positive.",
+      "scope_and_credit": "The endpoint syntax translates the paper convention into Lean natural indices while preserving the full-sequence scope used by Eu, Huang, and Kao.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first run is a record because there is no earlier run. A later run of the current maximum length also qualifies as a record.",
+      "clause": "tie-inclusive-record",
+      "conclusion": "An earlier length at most the current length makes equality admissible. This gives the weak record condition in section 1.2.",
+      "definitions": "Ordering disjoint maximal runs by their starting indices is their left-to-right order. The two sides of the length comparison use the same inclusive endpoint formula.",
+      "dependencies": "Section 1.2, page 2, gives the inequality a_k ≥ a_i for every i < k and explicitly allows ties. Section 7 applies that rule to the general Raney sequence.",
+      "hypotheses": "The current interval already satisfies raneyIsZeroRun. Each candidate earlier interval must satisfy that same predicate for the same k, r and p.",
+      "nonvacuity": "The record premise applies to the first run whenever zero runs occur. The example on page 3 begins with repeated length-one runs and illustrates why weak comparisons matter.",
+      "quantifiers": "For each given zero run the premise considers every pair of earlier endpoints whose first index is strictly smaller and whose interval is a zero run.",
+      "scope_and_credit": "The target preserves the record restriction of Eu, Huang, and Kao. The fixed TrureTuring coverage theorem applies to every maximal finite zero run and implies this restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonzero signed denominator can be made positive by simultaneously reversing all three signs. A zero a is allowed and describes a constant family.",
+      "clause": "uniform-finite-coefficients",
+      "conclusion": "The finite set encodes a finite union of families with coefficients fixed by k, r and p. Each record is checked against that same set.",
+      "definitions": "Finset (Int × Int × Nat) stores the signed coefficients a and b with a natural c. The next conjunct imposes strict positivity on every stored denominator.",
+      "dependencies": "The words following the display in Conjecture 7.1 say the coefficients depend only on k, r and p. Theorem 5.5 exhibits signed offsets in its motivating special case.",
+      "hypotheses": "The coefficients may depend on the parameter triple, with admissibility given by the four premises. No additional coefficient bounds are imposed.",
+      "nonvacuity": "An empty set can cover a sequence with no record runs. The presence of even one record forces a member of the set by the final existential.",
+      "quantifiers": "There is one finite set after the admissible parameters and before the universal quantification of first and last. The chosen member may vary with the record.",
+      "scope_and_credit": "A finite union for record values is the original conjecture. The proof candidate reuses the finite set chosen before endpoints in the second conjunct of the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent zero gives p to the zero equal to one. Any convention starting exponents at one yields the same finite-cover property by reindexing or adding constant families for the finitely many omitted terms.",
+      "clause": "record-length-family",
+      "conclusion": "Since c is positive, the integer equation is equivalent to the displayed rational quotient for the actual record length. The implication runs from being a record to membership in the finite union.",
+      "definitions": "The cast of the natural length and the cast of c allow the equality c times L equals a times p to the m plus b to be evaluated over the integers.",
+      "dependencies": "The affine prime-power shape comes from Conjecture 7.1, page 13. The conclusion of the fixed upstream theorem uses exactly this cross-multiplied expression.",
+      "hypotheses": "The selected triple belongs to the finite coefficient set whose members have positive c. The exponent is natural and the length comes from a nonempty maximal record run.",
+      "nonvacuity": "Both a = 0 and negative b are compatible with the equation. The record length itself is positive and integral by the ordered endpoints, so the witnesses must give that actual value.",
+      "quantifiers": "For each actual record, a member of the previously chosen set and one natural exponent are existential witnesses to family membership.",
+      "scope_and_credit": "The conjectural containment belongs to Eu, Huang, and Kao. TrureTuring proves coverage for all maximal finite runs, so the adapter establishes the positive proof direction for records.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4936e89c60c3bc56e7817405b37b24159ca41ad03e170b4b6de7dd5e481db869",
+  "repository": "lean4human/L4H-20261210-081415-CE07-raney-conjecture-7-1-zero-run-record-families",
+  "reviewer_operation": "site-review-V_OgjkNYIsDSp0MPZte6V9kK4n2UZBAIO-IQT59buJA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses account for the integral Raney quotient and its natural indices, all four parameter conditions, full-sequence maximality and inclusive length, weak left-to-right records, the choice of a uniform finite coefficient set, and existential membership of every record length in one of its prime-power families. These are the obligations of Conjecture 7.1, interpreted with sections 1.1 and 1.2 of the fixed paper. The earlier-run and coefficient choices are in the same order in the manuscript and the Lean target.",
+  "source_digest": "8038db3d20b85505aa266bb5ef994598bb6e84c6b7ef9216792a9fe9fd3acfd4",
+  "target_id": "proposition"
+}
